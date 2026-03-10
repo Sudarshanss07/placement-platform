@@ -1,0 +1,15 @@
+nav {
+  background: #222;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  margin-right: 15px;
+  text-decoration: none;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 40px;
+}
