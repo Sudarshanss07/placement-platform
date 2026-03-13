@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: placement-backend
+    runtime: node
+    rootDir: placement-backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+  - type: web
+    name: placement-frontend
+    runtime: static
+    rootDir: placement-frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        sync: false
