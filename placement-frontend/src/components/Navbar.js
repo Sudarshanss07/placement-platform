@@ -7,7 +7,7 @@ function Navbar() {
 
   const onLogout = async () => {
     await logout();
-    navigate("/login/student");
+    navigate("/login?role=student");
   };
 
   return (
@@ -16,9 +16,9 @@ function Navbar() {
 
       {!user ? (
         <>
-          <Link to="/login/student">Student Login</Link>
+          <Link to="/login?role=student">Login</Link>
           <Link to="/signup">Student Signup</Link>
-          <Link to="/login/admin">Admin Login</Link>
+          <Link to="/login?role=admin">Admin Login</Link>
         </>
       ) : user.role === "student" ? (
         <>

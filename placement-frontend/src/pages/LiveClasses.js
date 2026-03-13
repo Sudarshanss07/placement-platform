@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
-import API_BASE_URL from "../api";
+import apiClient from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 
 const initialForm = {
@@ -23,7 +22,7 @@ function LiveClasses() {
   const fetchClasses = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(`${API_BASE_URL}/api/classes`, { withCredentials: true });
+      const res = await apiClient.get(`/api/classes`);
       setClasses(res.data);
       setError("");
     } catch (err) {
@@ -40,7 +39,7 @@ function LiveClasses() {
   const addClass = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(`${API_BASE_URL}/api/classes`, form, { withCredentials: true });
+      const res = await apiClient.post(`/api/classes`, form);
       setClasses((prev) => [res.data, ...prev]);
       setForm(initialForm);
       setError("");
@@ -52,10 +51,10 @@ function LiveClasses() {
   const updateClassStatus = async (classId, status) => {
     try {
       setUpdatingId(classId);
-      const res = await axios.put(
-        `${API_BASE_URL}/api/classes/${classId}`,
+      const res = await apiClient.put(
+        `/api/classes/${classId}`,
         { status },
-        { withCredentials: true }
+        
       );
       setClasses((prev) => prev.map((item) => (item._id === classId ? res.data : item)));
       setError("");
@@ -72,7 +71,7 @@ function LiveClasses() {
 
     try {
       setDeletingId(classId);
-      await axios.delete(`${API_BASE_URL}/api/classes/${classId}`, { withCredentials: true });
+      await apiClient.delete(`/api/classes/${classId}`);
       setClasses((prev) => prev.filter((item) => item._id !== classId));
       setError("");
     } catch (err) {

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import axios from "axios";
-import API_BASE_URL from "../api";
+import apiClient from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 
 function Dashboard() {
@@ -14,9 +13,9 @@ function Dashboard() {
   useEffect(() => {
     const loadDashboard = async () => {
       const results = await Promise.allSettled([
-        axios.get(`${API_BASE_URL}/api/students/me`, { withCredentials: true }),
-        axios.get(`${API_BASE_URL}/api/classes`, { withCredentials: true }),
-        axios.get(`${API_BASE_URL}/api/jobs`, { withCredentials: true }),
+        apiClient.get(`/api/students/me`),
+        apiClient.get(`/api/classes`),
+        apiClient.get(`/api/jobs`),
       ]);
 
       if (results[0].status === "fulfilled") setProfile(results[0].value.data);

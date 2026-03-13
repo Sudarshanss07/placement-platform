@@ -1,7 +1,9 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { useAuth } from "./context/AuthContext";
+import NoticeBar from "./components/NoticeBar";
 
 import Home from "./pages/Home";
 import Courses from "./pages/Courses";
@@ -12,17 +14,15 @@ import Dashboard from "./pages/Dashboard";
 import Students from "./pages/Students";
 import AdminDashboard from "./pages/AdminDashboard";
 import Community from "./pages/Community";
-import LoginStudent from "./pages/LoginStudent";
-import LoginAdmin from "./pages/LoginAdmin";
+import Login from "./pages/Login";
 import SignupStudent from "./pages/SignupStudent";
 
 import "./styles/style.css";
 
 function CourseRedirect() {
-  const userRaw = localStorage.getItem("user");
-  const user = userRaw ? JSON.parse(userRaw) : null;
-
-  if (!user) return <Navigate to="/login/student" replace />;
+  const { user, loading } = useAuth();
+  if (loading) return <p>Checking session...</p>;
+  if (!user) return <Navigate to="/login?role=student" replace />;
   if (user.role === "student") return <Navigate to="/student/courses" replace />;
 
   return <Navigate to="/admin/courses" replace />;
@@ -30,14 +30,16 @@ function CourseRedirect() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <Navbar />
+      <NoticeBar />
 
       <div style={{ padding: "20px" }}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login/student" element={<LoginStudent />} />
-          <Route path="/login/admin" element={<LoginAdmin />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/login/student" element={<Navigate to="/login?role=student" replace />} />
+          <Route path="/login/admin" element={<Navigate to="/login?role=admin" replace />} />
           <Route path="/signup" element={<SignupStudent />} />
           <Route path="/courses" element={<CourseRedirect />} />
           <Route path="/student/course" element={<Navigate to="/student/courses" replace />} />
@@ -152,7 +154,7 @@ function App() {
         </Routes>
       </div>
       <Footer />
-    </BrowserRouter>
+    </>
   );
 }
 

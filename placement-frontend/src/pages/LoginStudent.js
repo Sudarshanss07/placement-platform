@@ -50,7 +50,7 @@ function LoginStudent() {
         New student? <Link to="/signup">Create account</Link>
       </p>
       <p>
-        Admin? <Link to="/login/admin">Login here</Link>
+        Admin? <Link to="/login?role=admin">Login here</Link>
       </p>
     </div>
   );

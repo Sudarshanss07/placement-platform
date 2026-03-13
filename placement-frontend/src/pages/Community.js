@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
-import API_BASE_URL from "../api";
+import apiClient from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 
 function Community() {
@@ -15,7 +14,7 @@ function Community() {
   const fetchPosts = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(`${API_BASE_URL}/api/community`, { withCredentials: true });
+      const res = await apiClient.get(`/api/community`);
       setPosts(res.data);
       setError("");
     } catch (err) {
@@ -40,7 +39,7 @@ function Community() {
           .map((item) => item.trim())
           .filter(Boolean),
       };
-      const res = await axios.post(`${API_BASE_URL}/api/community`, payload, { withCredentials: true });
+      const res = await apiClient.post(`/api/community`, payload);
       setPosts((prev) => [res.data, ...prev]);
       setAuthor("");
       setMessage("");

@@ -1,6 +1,5 @@
-﻿import { useEffect, useMemo, useState } from "react";
-import axios from "axios";
-import API_BASE_URL from "../api";
+import { useEffect, useMemo, useState } from "react";
+import apiClient from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 
 const fallbackCourses = [
@@ -142,7 +141,7 @@ function Courses() {
   const fetchCourses = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(`${API_BASE_URL}/api/courses`, { withCredentials: true });
+      const res = await apiClient.get(`/api/courses`);
       const normalized = Array.isArray(res.data) ? res.data.map(normalizeCourse) : [];
       setCourses(normalized);
       setError("");
@@ -202,7 +201,7 @@ function Courses() {
             : [],
       };
 
-      const res = await axios.post(`${API_BASE_URL}/api/courses`, payload, { withCredentials: true });
+      const res = await apiClient.post(`/api/courses`, payload);
       setCourses((prev) => [normalizeCourse(res.data), ...prev]);
       setForm(initialForm);
       setError("");

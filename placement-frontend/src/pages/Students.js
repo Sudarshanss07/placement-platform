@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
-import API_BASE_URL from "../api";
+import apiClient from "../lib/apiClient";
 import { useAuth } from "../context/AuthContext";
 
 function Students() {
@@ -16,10 +15,10 @@ function Students() {
         setLoading(true);
         setError("");
         if (user.role === "admin") {
-          const res = await axios.get(`${API_BASE_URL}/api/students`, { withCredentials: true });
+          const res = await apiClient.get(`/api/students`);
           setStudents(res.data);
         } else {
-          const res = await axios.get(`${API_BASE_URL}/api/students/me`, { withCredentials: true });
+          const res = await apiClient.get(`/api/students/me`);
           setProfile(res.data);
         }
       } catch (err) {
@@ -34,7 +33,7 @@ function Students() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`${API_BASE_URL}/api/students/${id}`, { withCredentials: true });
+      await apiClient.delete(`/api/students/${id}`);
       setStudents((prev) => prev.filter((student) => student.id !== id));
     } catch (err) {
       setError(err.response?.data?.message || "Delete failed");

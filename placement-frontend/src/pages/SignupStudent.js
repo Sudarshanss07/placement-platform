@@ -20,7 +20,7 @@ function SignupStudent() {
     setError("");
     try {
       await signupStudent(form);
-      navigate("/login/student");
+      navigate("/login?role=student");
     } catch (err) {
       setError(err.response?.data?.message || "Signup failed");
     } finally {
@@ -66,7 +66,7 @@ function SignupStudent() {
         </button>
       </form>
       <p>
-        Already registered? <Link to="/login/student">Login</Link>
+        Already registered? <Link to="/login?role=student">Login</Link>
       </p>
     </div>
   );

@@ -47,7 +47,7 @@ function LoginAdmin() {
         </button>
       </form>
       <p>
-        Student? <Link to="/login/student">Go to student login</Link>
+        Student? <Link to="/login?role=student">Go to student login</Link>
       </p>
     </div>
   );
