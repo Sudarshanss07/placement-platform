@@ -68,7 +68,7 @@ router.post("/login", async (req, res) => {
 
     const token = signUserToken(user._id);
     res.cookie("token", token, getCookieOptions());
-    res.json({ message: "Login successful", user: user.toSafeObject() });
+    res.json({ message: "Login successful", user: user.toSafeObject(), token });
   } catch (error) {
     res.status(500).json({ message: "Login failed", error: error.message });
   }

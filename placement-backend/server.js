@@ -7,6 +7,8 @@ const app = express();
 const studentRoutes = require("./routes/studentRoutes");
 const jobRoutes = require("./routes/jobRoutes");
 const communityRoutes = require("./routes/communityRoutes");
+const companyRoutes = require("./routes/companyRoutes");
+const applicationRoutes = require("./routes/applicationRoutes");
 
 // middleware
 app.use(
@@ -23,6 +25,8 @@ app.use("/api/classes", require("./routes/classRoutes"));
 app.use("/api/courses", require("./routes/courseRoutes"));
 app.use("/api/students", studentRoutes);
 app.use("/api/jobs", jobRoutes);
+app.use("/api/companies", companyRoutes);
+app.use("/api/applications", applicationRoutes);
 app.use("/api/community", communityRoutes);
 
 // database connection
@@ -30,7 +34,8 @@ mongoose.connect(process.env.MONGO_URI)
 .then(()=> console.log("MongoDB Connected"))
 .catch(err => console.log(err));
 
-app.listen(5000, () => console.log("Server running on port 5000"));
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 app.post("/api/test", (req, res) => {
   res.json({
     message: "API working",

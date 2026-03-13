@@ -1,5 +1,6 @@
 const express = require("express");
 const Job = require("../models/Job");
+const Application = require("../models/Application");
 const { authRequired, requireRole } = require("../middleware/authMiddleware");
 
 const router = express.Router();
@@ -180,6 +181,34 @@ router.get("/", async (req, res) => {
     res.json(merged);
   } catch (error) {
     res.status(500).json({ message: "Failed to fetch jobs", error: error.message });
+  }
+});
+
+// Apply to a job (student)
+router.post("/:id/apply", requireRole("student"), async (req, res) => {
+  try {
+    const { resumeUrl, coverLetter } = req.body;
+    const job = await Job.findById(req.params.id);
+    if (!job) {
+      return res.status(404).json({ message: "Job not found" });
+    }
+
+    const existing = await Application.findOne({ job: job._id, student: req.user._id });
+    if (existing) {
+      return res.status(400).json({ message: "You already applied to this job" });
+    }
+
+    const application = await Application.create({
+      job: job._id,
+      student: req.user._id,
+      resumeUrl: resumeUrl || "",
+      coverLetter: coverLetter || "",
+    });
+
+    const populated = await application.populate("job");
+    res.status(201).json(populated);
+  } catch (error) {
+    res.status(400).json({ message: "Failed to apply to job", error: error.message });
   }
 });
 
