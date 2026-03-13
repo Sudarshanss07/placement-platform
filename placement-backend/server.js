@@ -30,15 +30,23 @@ app.use("/api/applications", applicationRoutes);
 app.use("/api/community", communityRoutes);
 
 // database connection
-mongoose.connect(process.env.MONGO_URI)
-.then(()=> console.log("MongoDB Connected"))
-.catch(err => console.log(err));
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+// Only listen locally; Vercel uses the exported app as a serverless handler.
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
 app.post("/api/test", (req, res) => {
   res.json({
     message: "API working",
-    data: req.body
+    data: req.body,
   });
 });
+
+module.exports = app;
